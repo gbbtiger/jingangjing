@@ -4,7 +4,7 @@
 
     const STORAGE_KEY = 'jingangjing_data';
     const PASSWORD_SALT = 'jgj_salt_2024';
-    const PASSWORD_HASH = '1e45ac67';
+    const PASSWORD_HASH = '5be4fa38';
 
     const totalPins = jingangjingData.length;
     let currentPin = 1;
