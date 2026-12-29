@@ -22,6 +22,8 @@ jingangjing/
 │   └── app.js      # 页面交互与编辑逻辑
 ├── publish.ps1     # 一键上传并发布到 GitHub Pages
 ├── publish.cmd     # Windows 双击入口
+├── publish_server.py   # 一键上传并发布到自建服务器
+├── publish_server.cmd  # Windows 双击入口
 └── README.md
 ```
 
@@ -78,6 +80,40 @@ Windows 下双击 `publish.cmd`，或在 PowerShell 中运行：
 ```
 
 如果直接运行 `.ps1` 被 PowerShell 执行策略拦截，请改用 `publish.cmd`。
+
+### 一键发布到自建服务器
+
+双击 `publish_server.cmd`，或在终端运行：
+
+```powershell
+python -u .\publish_server.py
+```
+
+默认发布目标：
+
+- 服务器：`8.130.53.233`（SSH 端口 22，root 账号）
+- 网站目录：`/home/jgj`
+- 访问地址：<http://8.130.53.233:6789/>
+
+脚本会使用本机部署密钥 `~/.ssh/jgj_deploy_ed25519`（没有密钥时会提示输入 SSH 密码），然后：
+
+1. 只上传 `index.html`、`css/`、`js/` 到 `/home/jgj`
+2. 自动停掉占用 6789 的旧 Python 静态服务
+3. 首次部署时把旧站点 `/home/jgj/jgj` 移到 `/home/jgj.legacy-<时间>` 保留
+4. 在服务器 nginx 中增加 `6789` 端口站点（配置文件 `/usr/local/nginx/conf/jgj.conf`）
+5. 校验 nginx 配置并平滑重载，随后从外网比对文件哈希确认发布成功
+
+以后修改网站内容后，再双击运行一次即可，无需登录服务器操作。需要 Python 3 和 `paramiko`（本机已安装；换机器时可执行 `python -m pip install paramiko`）。
+
+> 旧版站点用 `python3 -m http.server 6789` 提供访问，它是单线程的，一个只连接不发送数据的请求就会把整个站点卡死。现在 6789 端口由服务器上的 nginx 提供静态服务，并设置了请求头/响应超时；已用“20 个空闲连接 + 20 个并发请求”验证不会卡死。
+
+可用参数：
+
+```powershell
+python -u .\publish_server.py --help
+python -u .\publish_server.py --host 8.130.53.233 --web-port 6789 --remote-dir /home/jgj
+python -u .\publish_server.py --key "C:\path\to\your_key"
+```
 
 ## 数据来源
 
