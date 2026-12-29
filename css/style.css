@@ -175,8 +175,8 @@ textarea:focus-visible {
     margin: 0 auto 26px;
     padding: 22px 28px;
     text-align: justify;
-    font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
-    font-size: 1rem;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "SimKai", "Songti SC", "SimSun", serif;
+    font-size: 1.06rem;
     line-height: 1.95;
     color: var(--text-secondary);
     background: rgba(243, 228, 200, 0.42);
@@ -635,27 +635,28 @@ textarea:focus-visible {
 .original-text,
 .zhushi-content,
 .yiwen-content {
-    font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "SimKai", "Songti SC", "SimSun", serif;
+    font-weight: 600;
     text-align: justify;
 }
 
 .original-text {
-    font-size: 1.08rem;
+    font-size: 1.24rem;
     line-height: 2.02;
-    letter-spacing: 0.015em;
-    color: #2f2117;
+    letter-spacing: 0.01em;
+    color: #1c120a;
 }
 
 .zhushi-content {
-    font-size: 0.94rem;
-    line-height: 1.86;
-    color: var(--text-secondary);
+    font-size: 1.06rem;
+    line-height: 1.88;
+    color: #332315;
 }
 
 .yiwen-content {
-    font-size: 0.99rem;
+    font-size: 1.13rem;
     line-height: 1.96;
-    color: #413122;
+    color: #20150c;
 }
 
 .content-paragraph {
@@ -733,8 +734,9 @@ textarea:focus-visible {
     border-radius: 8px;
     background: rgba(246, 233, 208, 0.32);
     color: var(--text-primary);
-    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-    font-size: 0.96rem;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "SimKai", "Songti SC", "SimSun", serif;
+    font-weight: 600;
+    font-size: 1rem;
     line-height: 1.7;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
@@ -1021,16 +1023,16 @@ textarea:focus-visible {
     }
 
     .original-text {
-        font-size: 1rem;
+        font-size: 1.14rem;
         line-height: 1.98;
     }
 
     .zhushi-content {
-        font-size: 0.9rem;
+        font-size: 0.99rem;
     }
 
     .yiwen-content {
-        font-size: 0.94rem;
+        font-size: 1.05rem;
     }
 
     .zhushi-content .note-item {
