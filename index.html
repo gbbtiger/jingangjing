@@ -31,7 +31,8 @@
 
             <!-- 目录页 -->
             <section id="catalogPage" class="page-section" style="display:none;">
-                <header class="header">
+                <header class="header reader-header">
+                    <p class="header-kicker">般若波罗蜜</p>
                     <h1 class="title">金刚般若波罗蜜经</h1>
                     <p class="subtitle">姚秦三藏法师 鸠摩罗什 译</p>
                 </header>
@@ -102,20 +103,29 @@
                 <div class="content-three-columns">
                     <!-- 原文区 -->
                     <section class="column">
-                        <div class="section-label">【原文】</div>
-                        <div class="original-text" id="originalText"></div>
+                        <div class="section-label">
+                            <span class="label-seal">原</span>
+                            <span class="label-text">原文</span>
+                        </div>
+                        <div class="column-body original-text" id="originalText"></div>
                     </section>
 
                     <!-- 注释区 -->
                     <section class="column">
-                        <div class="section-label">【注释】</div>
-                        <div class="zhushi-content" id="zhushiContent"></div>
+                        <div class="section-label">
+                            <span class="label-seal">注</span>
+                            <span class="label-text">注释</span>
+                        </div>
+                        <div class="column-body zhushi-content" id="zhushiContent"></div>
                     </section>
 
                     <!-- 译文区 -->
                     <section class="column">
-                        <div class="section-label">【译文】</div>
-                        <div class="yiwen-content" id="yiwenContent"></div>
+                        <div class="section-label">
+                            <span class="label-seal">译</span>
+                            <span class="label-text">译文</span>
+                        </div>
+                        <div class="column-body yiwen-content" id="yiwenContent"></div>
                     </section>
                 </div>
             </main>
@@ -131,7 +141,7 @@
                 
                 <!-- 键盘提示 -->
                 <div class="keyboard-hint">
-                    ↑↓ 切换品
+                    <span class="hint-keys">↑ ↓</span> 切换品
                 </div>
             </section>
 
