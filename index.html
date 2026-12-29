@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金刚经 - 原文·注释·译文</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="page-wrapper">
+            
+            <!-- 封面页 -->
+            <section id="coverPage" class="page-section">
+                <div class="cover-content">
+                    <h1 class="cover-title">金刚般若波罗蜜经</h1>
+                    <p class="cover-translator">姚秦三藏法师 鸠摩罗什 译</p>
+                    <div class="cover-intro">
+                        <p>在中国流传最广的一部佛经。属般若类经典，全称《金刚般若波罗密经》，金刚喻坚固，这部佛经的名称翻译成现代汉语，就是"以金刚坚固之志和大智慧之心乘度彼岸"。</p>
+                        <p>《金刚经》以"如是我闻"这句套语开篇，记录了释迦牟尼世尊在舍卫国给孤独园与长者须菩提的答问。释迦牟尼以"如来说世界，非世界，是名世界"的三段论式，阐发了"凡所有相，皆是虚妄"、"实相者则是非相"的"性空幻有"的基本观念。</p>
+                        <p>卷末有四句偈文，为全经点睛之笔："一切有为法，如梦幻泡影，如露亦如电，应作如是观。"由于篇幅简约，述义深刻，文字通俗，所以流传颇广。</p>
+                    </div>
+                    <div class="cover-actions">
+                        <button class="start-btn" id="startBtn" type="button">开始阅读</button>
+                    </div>
+                    <div class="cover-footer">
+                        <p>共三十二品 · 五千二百余字</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 目录页 -->
+            <section id="catalogPage" class="page-section" style="display:none;">
+                <header class="header">
+                    <h1 class="title">金刚般若波罗蜜经</h1>
+                    <p class="subtitle">姚秦三藏法师 鸠摩罗什 译</p>
+                </header>
+                <div class="catalog-content">
+                    <div class="catalog-header">
+                        <span class="catalog-label">章节目录</span>
+                        <button class="back-cover-btn" id="backCoverBtn" type="button">返回封面</button>
+                    </div>
+                    <div class="catalog-list" id="catalogList">
+                        <!-- 由 JS 动态生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 阅读页 -->
+            <section id="readerPage" class="page-section" style="display:none;">
+                <!-- 头部 -->
+                <header class="header">
+                    <h1 class="title">金刚般若波罗蜜经</h1>
+                    <p class="subtitle">姚秦三藏法师 鸠摩罗什 译</p>
+                </header>
+
+                <!-- 导航栏 -->
+                <nav class="nav">
+                    <div class="nav-controls">
+                        <button class="catalog-btn" id="catalogBtn" type="button">目录</button>
+                        <div class="pin-selector">
+                            <select id="pinSelect">
+                            </select>
+                        </div>
+                        <button class="edit-btn" id="editBtn" type="button">编辑</button>
+                    </div>
+                </nav>
+
+                <!-- 主内容区 -->
+                <main class="main-content">
+                <!-- 编辑模式 -->
+                <section id="editSection" class="content-section">
+                    <div class="edit-panel">
+                        <div class="edit-field">
+                            <label>标题：</label>
+                            <input type="text" id="editTitle" class="edit-input">
+                        </div>
+                        <div class="edit-field">
+                            <label>原文：</label>
+                            <textarea id="editOriginal" class="edit-textarea" rows="8"></textarea>
+                        </div>
+                        <div class="edit-field">
+                            <label>注释：</label>
+                            <textarea id="editZhushi" class="edit-textarea" rows="6"></textarea>
+                        </div>
+                        <div class="edit-field">
+                            <label>译文：</label>
+                            <textarea id="editYiwen" class="edit-textarea" rows="6"></textarea>
+                        </div>
+                        <div class="edit-actions">
+                            <button class="save-btn" id="saveBtn" type="button">保存</button>
+                            <button class="cancel-btn" id="cancelBtn" type="button">取消</button>
+                            <button class="export-btn" id="exportBtn" type="button">导出数据</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 品标题 -->
+                <div class="pin-title" id="pinTitle"></div>
+
+                <!-- 三栏并排显示区 -->
+                <div class="content-three-columns">
+                    <!-- 原文区 -->
+                    <section class="column">
+                        <div class="section-label">【原文】</div>
+                        <div class="original-text" id="originalText"></div>
+                    </section>
+
+                    <!-- 注释区 -->
+                    <section class="column">
+                        <div class="section-label">【注释】</div>
+                        <div class="zhushi-content" id="zhushiContent"></div>
+                    </section>
+
+                    <!-- 译文区 -->
+                    <section class="column">
+                        <div class="section-label">【译文】</div>
+                        <div class="yiwen-content" id="yiwenContent"></div>
+                    </section>
+                </div>
+            </main>
+
+                <!-- 底部导航 -->
+                <footer class="footer">
+                    <button class="nav-btn" id="coverBtn" type="button">封面</button>
+                    <button class="nav-btn" id="catalogNavBtn" type="button">目录</button>
+                    <button class="nav-btn" id="prevBtn" type="button">上一品</button>
+                    <span class="page-info" id="pageInfo">第 1 品 / 共 32 品</span>
+                    <button class="nav-btn" id="nextBtn" type="button">下一品</button>
+                </footer>
+                
+                <!-- 键盘提示 -->
+                <div class="keyboard-hint">
+                    ↑↓ 切换品
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
