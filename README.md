@@ -20,6 +20,8 @@ jingangjing/
 ├── js/
 │   ├── data.js     # 32 品正文数据
 │   └── app.js      # 页面交互与编辑逻辑
+├── publish.ps1     # 一键上传并发布到 GitHub Pages
+├── publish.cmd     # Windows 双击入口
 └── README.md
 ```
 
@@ -46,6 +48,36 @@ python -m http.server 8080
 ## 部署
 
 把 `index.html`、`css/`、`js/` 上传到任意静态托管服务（GitHub Pages、Vercel、Netlify、Cloudflare Pages 等）即可。
+
+### 一键上传并发布到 GitHub Pages
+
+Windows 下双击 `publish.cmd`，或在 PowerShell 中运行：
+
+```powershell
+.\publish.ps1
+```
+
+首次运行会自动完成以下步骤：
+
+1. 检查 Git；如果本机没有 GitHub CLI，会自动下载官方便携版
+2. 打开浏览器让你登录 GitHub 并授权（只需一次）
+3. 提交本地改动到 `main` 分支
+4. 创建公开仓库 `jingangjing`（已有则直接更新）
+5. 推送代码，开启 `main` 分支的 GitHub Pages，并等待网站可访问后输出网址
+
+默认发布地址为 `https://<你的 GitHub 用户名>.github.io/jingangjing/`。之后每次修改内容，再运行一次脚本即可更新网站。
+
+常用参数：
+
+```powershell
+.\publish.ps1 -DryRun                          # 只查看将要执行的操作，不做任何修改
+.\publish.ps1 -RepoName jingangjing-site       # 使用其他仓库名
+.\publish.ps1 -Visibility private              # 新建私有仓库（Pages 可能需要付费方案）
+.\publish.ps1 -NoPages                         # 只推送代码，不开启 Pages
+.\publish.ps1 -CommitMessage "更新第 5 品注释"  # 自定义本次提交信息
+```
+
+如果直接运行 `.ps1` 被 PowerShell 执行策略拦截，请改用 `publish.cmd`。
 
 ## 数据来源
 
