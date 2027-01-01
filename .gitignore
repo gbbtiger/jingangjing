@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+.kilo/
+.env
+publish_server.py
+publish_server.cmd
