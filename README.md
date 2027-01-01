@@ -1,6 +1,10 @@
-# 金刚经网站
+# 金刚经网站 · Diamond Sutra (Jingangjing)
 
 仿古典风格的《金刚般若波罗蜜经》全文阅读网站，纯静态、零依赖。
+
+A dependency-free static website for reading the Chinese Diamond Sutra (Jingangjing / Vajracchedika Prajnaparamita Sutra, 《金刚般若波罗蜜经》) in a classical style, with original text, annotations and vernacular translation for all 32 chapters.
+
+关键词 / Keywords：金刚经、金刚般若波罗蜜经、佛经、佛教经典、金刚经原文、金刚经译文、Diamond Sutra、Vajracchedika Prajnaparamita Sutra、Buddhism、Chinese Buddhist scripture、static site。
 
 ## 功能
 
@@ -85,4 +89,5 @@ Windows 下双击 `publish.cmd`，或在 PowerShell 中运行：
 
 ## 数据来源
 
-正文、注释、译文整理自中华典藏《金刚经》：<https://www.diancang.xyz/foxuebaodian/jingangjing/>感谢-diancang.xyz-中华典藏
+正文、注释、译文整理自中华典藏《金刚经》：<https://www.diancang.xyz/foxuebaodian/jingangjing/>
+感谢<diancang.xyz>-中华典藏
