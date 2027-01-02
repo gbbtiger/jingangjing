@@ -90,4 +90,4 @@ Windows 下双击 `publish.cmd`，或在 PowerShell 中运行：
 ## 数据来源
 
 正文、注释、译文整理自中华典藏《金刚经》：<https://www.diancang.xyz/foxuebaodian/jingangjing/>
-感谢<diancang.xyz>-中华典藏
+<br>感谢<diancang.xyz>-中华典藏
